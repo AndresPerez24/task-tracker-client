@@ -1,0 +1,18 @@
+---
+description: Baseline conventions for the task tracker project
+alwaysApply: true
+---
+
+# Task Tracker Baseline
+
+- **Keep scope aligned with the challenge**
+  - Prioritize create/list task flow and avoid adding unrelated features unless requested.
+
+- **Preserve API contract**
+  - Keep `GET /tasks` and `POST /tasks` payload/response expectations consistent with the frontend API client.
+
+- **Use clear naming**
+  - Prefer explicit names for components, hooks, and tests (for example, `TasksView`, `useFetchTasks`).
+
+- **Ship safely**
+  - After changes, run tests and keep user-facing text in English unless explicitly requested otherwise.

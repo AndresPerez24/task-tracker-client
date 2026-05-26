@@ -1,0 +1,20 @@
+---
+description: React and testing guidelines for source files
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# React and Testing Guidelines
+
+- **Component responsibilities**
+  - Keep container logic in view components and keep small presentational components focused.
+
+- **Hooks and data**
+  - Use dedicated hooks for query/mutation concerns and keep API calls in `src/services`.
+
+- **Testing expectations**
+  - Update tests when renaming symbols, files, or user-facing copy.
+  - Prefer behavior-focused tests over implementation details.
+
+- **Error handling**
+  - Surface user-friendly errors and avoid swallowing network failures.

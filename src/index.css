@@ -1,0 +1,230 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --bg: oklch(0.98 0.006 95);
+  --panel: oklch(1 0.006 95);
+  --border: oklch(0.9 0.01 95);
+  --text-strong: oklch(0.25 0.01 95);
+  --text: oklch(0.37 0.01 95);
+  --muted: oklch(0.52 0.01 95);
+  --accent: oklch(0.67 0.12 80);
+  --accent-press: oklch(0.6 0.12 80);
+  --danger-bg: oklch(0.95 0.03 20);
+  --danger-border: oklch(0.84 0.07 20);
+  --danger-text: oklch(0.47 0.12 20);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+      1200px 600px at 0% -20%,
+      oklch(0.95 0.02 88),
+      transparent 60%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 4rem 1.25rem 3rem;
+}
+
+.tasks-view {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  padding: clamp(1.25rem, 1rem + 1vw, 2rem);
+  box-shadow: 0 16px 32px -24px oklch(0.3 0.03 90 / 0.45);
+}
+
+.tasks-header {
+  margin-bottom: 1.5rem;
+}
+
+.tasks-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tasks-header h1 {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.85rem, 1.45rem + 1.2vw, 2.25rem);
+  line-height: 1.1;
+  color: var(--text-strong);
+}
+
+.tasks-subtitle {
+  margin: 0.8rem 0 0;
+  max-width: 65ch;
+  font-size: 0.97rem;
+  color: var(--text);
+}
+
+.task-form {
+  margin-bottom: 1.4rem;
+}
+
+.task-form__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+
+.task-form input {
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  font-size: 1rem;
+  color: var(--text-strong);
+  background: oklch(0.99 0.006 95);
+  transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.task-form input::placeholder {
+  color: var(--muted);
+}
+
+.task-form input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px oklch(0.88 0.05 80 / 0.45);
+}
+
+.task-form button {
+  min-height: 48px;
+  min-width: 112px;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: oklch(0.98 0.006 95);
+  background: var(--accent);
+  cursor: pointer;
+  transition: background-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.task-form button:hover:not(:disabled) {
+  background: var(--accent-press);
+}
+
+.task-form button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.task-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.tasks-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.95rem 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-item__description {
+  margin: 0;
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.task-item__date {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.tasks-empty {
+  margin: 0;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  background: oklch(0.985 0.006 95);
+}
+
+.tasks-loading {
+  width: min(100%, 760px);
+  margin: 4rem auto;
+  padding: 1rem 1.25rem;
+  color: var(--muted);
+}
+
+.error-message {
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--danger-border);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.92rem;
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 2.5rem 1rem;
+  }
+
+  .tasks-view {
+    border-radius: 14px;
+    padding: 1rem;
+  }
+
+  .task-form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-form button {
+    width: 100%;
+  }
+
+  .task-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
